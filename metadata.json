@@ -1,0 +1,6 @@
+{
+  "name": "StreamPilot",
+  "description": "Multi-user 24/7 YouTube livestream automation platform with playlists, metadata persistence on Netlify Blobs, and a local Node.js FFmpeg streaming agent.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

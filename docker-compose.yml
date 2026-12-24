@@ -1,0 +1,22 @@
+services:
+  shashitech:
+    build: .
+    container_name: shashitech-streaming
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    env_file:
+      - .env
+    environment:
+      - DATA_DIR=/data
+      - VIDEOS_DIR=/data/videos
+      - THUMBNAILS_DIR=/data/thumbnails
+      - UPLOADS_DIR=/data/uploads
+      - RUN_DIR=/data/run
+      - BACKUPS_DIR=/data/backups
+      - LOGS_DIR=/data/logs
+    volumes:
+      - shashitech_data:/data
+
+volumes:
+  shashitech_data:

@@ -1,0 +1,25 @@
+# Caddy Reverse Proxy with Automatic HTTPS (Let's Encrypt)
+# Replace api.stream.shashitech.com with your real domain pointing to your Oracle Cloud VM public IP.
+
+api.stream.shashitech.com {
+    encode gzip zstd
+
+    # Allow large chunked uploads (up to 50MB per chunk request)
+    request_body {
+        max_size 50MB
+    }
+
+    reverse_proxy 127.0.0.1:3000 {
+        # Required for Server-Sent Events (SSE) live stream logs
+        flush_interval -1
+        header_up X-Forwarded-Proto {scheme}
+        header_up X-Forwarded-Host {host}
+    }
+
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        -Server
+    }
+}

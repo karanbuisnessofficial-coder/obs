@@ -1,0 +1,28 @@
+[Unit]
+Description=Shashi Tech Cloud Streaming Backend & FFmpeg Supervisor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=shashitech
+Group=shashitech
+WorkingDirectory=/opt/shashitech
+EnvironmentFile=/opt/shashitech/.env
+ExecStart=/usr/bin/node --import tsx server.ts
+Restart=always
+RestartSec=5
+KillMode=mixed
+TimeoutStopSec=15
+LimitNOFILE=65536
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/var/lib/shashitech /opt/shashitech/logs
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=shashitech-streaming
+
+[Install]
+WantedBy=multi-user.target
