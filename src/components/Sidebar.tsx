@@ -46,8 +46,13 @@ export function Sidebar({ active, onSelect, activeStreamsCount, mobileOpen, onCl
           }}
           className="flex items-center gap-2.5 text-left whitespace-nowrap shrink-0"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#161C2E] border border-[#2B3554] text-[#4F7DF9]">
-            <Radio className="h-4 w-4" />
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white p-0.5 overflow-hidden shrink-0">
+            <img
+              src="/assets/aistudio/shashi_tech_bc08c627.png"
+              alt="Shashi Tech logo"
+              referrerPolicy="no-referrer"
+              className="h-full w-full object-contain"
+            />
           </span>
           <span className="font-semibold tracking-tight text-white text-[15px]">Shashi Tech</span>
         </button>

@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Eye, EyeOff, Lock, Radio } from 'lucide-react';
+import { Eye, EyeOff, Lock } from 'lucide-react';
 import { apiRequest } from '../api.ts';
 import type { AuthStatus } from '../types.ts';
 
@@ -9,6 +9,7 @@ interface AuthScreenProps {
 }
 
 const STUDIO_IMAGE = '/src/assets/images/broadcast_studio_dark_1798151967128.jpg';
+const LOGO_IMAGE = '/assets/aistudio/shashi_tech_bc08c627.png';
 
 export function AuthScreen({ authStatus, onAuthenticated }: AuthScreenProps) {
   const [email, setEmail] = useState(authStatus.adminEmail || 'admin@shashitech.com');
@@ -66,8 +67,15 @@ export function AuthScreen({ authStatus, onAuthenticated }: AuthScreenProps) {
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-[#08090C] via-[#08090C]/45 to-[#08090C]/30" />
         <div className="absolute bottom-12 left-12 right-12 max-w-xl">
-          <div className="flex items-center gap-2.5 text-sm font-medium text-[#A8B4D4]">
-            <Radio className="w-4 h-4 text-[#4F7DF9]" />
+          <div className="flex items-center gap-3 text-sm font-medium text-[#A8B4D4]">
+            <div className="w-9 h-9 rounded-lg bg-white p-0.5 overflow-hidden shrink-0">
+              <img
+                src={LOGO_IMAGE}
+                alt="Shashi Tech logo"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-contain"
+              />
+            </div>
             <span>Shashi Tech Cloud Streaming</span>
           </div>
           <h1 className="mt-4 text-3xl xl:text-4xl font-semibold tracking-tight text-white leading-tight">
@@ -90,9 +98,14 @@ export function AuthScreen({ authStatus, onAuthenticated }: AuthScreenProps) {
       {/* Right login / initial setup panel */}
       <div className="lg:col-span-6 xl:col-span-5 flex items-center justify-center p-6 sm:p-10">
         <div className="w-full max-w-md">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-[#141928] border border-[#2A334D] flex items-center justify-center text-[#4F7DF9]">
-              <Radio className="w-5 h-5" />
+          <div className="flex items-center gap-3.5">
+            <div className="w-12 h-12 rounded-xl bg-white border border-white/10 p-0.5 overflow-hidden shrink-0 flex items-center justify-center">
+              <img
+                src={LOGO_IMAGE}
+                alt="Shashi Tech logo"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-contain"
+              />
             </div>
             <div>
               <p className="font-semibold text-base tracking-tight text-white">SHASHI TECH</p>
